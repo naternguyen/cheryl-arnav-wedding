@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1100" viewBox="0 0 800 1100">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".38" r=".85">
+      <stop offset="0" stop-color="#fcefee"/><stop offset="1" stop-color="#e4b9b6"/>
+    </radialGradient>
+    <pattern id="d" width="64" height="64" patternUnits="userSpaceOnUse">
+      <circle cx="32" cy="32" r="3.2" fill="#b8924a" fill-opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1100" fill="url(#bg)"/>
+  <rect width="800" height="1100" fill="url(#d)"/>
+  <rect x="40" y="40" width="720" height="1020" fill="none" stroke="#b8924a" stroke-opacity=".55" stroke-width="3.2"/>
+  <rect x="52" y="52" width="696" height="996" fill="none" stroke="#b8924a" stroke-opacity=".3" stroke-width="1.6"/>
+  
+  <g fill="none" stroke="#b8924a" stroke-width="7.199999999999999" opacity=".85">
+    <circle cx="366.4" cy="486" r="80"/>
+    <circle cx="433.6" cy="486" r="80"/>
+  </g>
+  <path d="M350.4 396.4 l16 -17.6 l16 17.6 l-16 12.8z" fill="#e9d29a" stroke="#b8924a" stroke-width="2.4"/>
+  <text x="400" y="662" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="60" fill="#8a6a3c">Photo 3</text>
+  <text x="400" y="726" text-anchor="middle" font-family="Georgia, serif" font-size="25.6" letter-spacing="6.4" fill="#a58a63">800 × 1100 · REPLACE ME</text>
+</svg>

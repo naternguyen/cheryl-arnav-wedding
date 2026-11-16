@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cherry &amp; Arnav — Wedding Invitation</title>
+  <meta name="description" content="You are cordially invited to our wedding." />
+  <meta name="theme-color" content="#2e1a1f" />
+
+  <!-- Social share preview (Zalo / Messenger / Facebook). Replace og:image with a real JPG URL after deploying. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cherry &amp; Arnav — Wedding Invitation" />
+  <meta property="og:description" content="You are cordially invited to celebrate our wedding." />
+  <meta property="og:image" content="assets/images/og-cover.jpg" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z' fill='%23c9a45c'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-cover">
+
+  <!-- =====================================================================
+       Shared SVG definitions (gradients, ornaments, icons)
+       ===================================================================== -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Antique gold (deeper, less shiny) -->
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5e4316" />
+        <stop offset=".22" stop-color="#b8954f" />
+        <stop offset=".45" stop-color="#7f5f26" />
+        <stop offset=".62" stop-color="#cfb06c" />
+        <stop offset=".82" stop-color="#86652a" />
+        <stop offset="1" stop-color="#4f3811" />
+      </linearGradient>
+      <linearGradient id="g-gold-v" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d4b673" />
+        <stop offset=".35" stop-color="#94723a" />
+        <stop offset=".6" stop-color="#c3a35f" />
+        <stop offset="1" stop-color="#5a4015" />
+      </linearGradient>
+      <radialGradient id="g-gold-r" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#e3cc93" />
+        <stop offset=".35" stop-color="#b08c47" />
+        <stop offset=".75" stop-color="#7a5a22" />
+        <stop offset="1" stop-color="#4a340f" />
+      </radialGradient>
+      <radialGradient id="g-petal" cx=".5" cy=".15" r=".95">
+        <stop offset="0" stop-color="#d9bd7c" />
+        <stop offset=".45" stop-color="#a5823f" />
+        <stop offset="1" stop-color="#4f3812" />
+      </radialGradient>
+      <radialGradient id="g-petal-in" cx=".5" cy=".2" r=".9">
+        <stop offset="0" stop-color="#c9aa66" />
+        <stop offset=".6" stop-color="#83632a" />
+        <stop offset="1" stop-color="#3f2c0c" />
+      </radialGradient>
+      <radialGradient id="g-gem" cx=".35" cy=".3" r=".75">
+        <stop offset="0" stop-color="#f3a9ba" />
+        <stop offset=".25" stop-color="#b03a57" />
+        <stop offset=".7" stop-color="#651027" />
+        <stop offset="1" stop-color="#300511" />
+      </radialGradient>
+      <radialGradient id="g-pearl" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#fbf5ea" />
+        <stop offset=".5" stop-color="#e2d4bd" />
+        <stop offset="1" stop-color="#8f7b5a" />
+      </radialGradient>
+      <filter id="f-bevel" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="b" />
+        <feSpecularLighting in="b" surfaceScale="2.4" specularConstant=".6" specularExponent="18" lighting-color="#f0d9a0" result="s">
+          <feDistantLight azimuth="225" elevation="40" />
+        </feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="s2" />
+        <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".6" k4="0" />
+      </filter>
+      <!-- Envelope paper (blush) -->
+      <linearGradient id="g-env-side" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#d4a59b" />
+        <stop offset="1" stop-color="#e6bdb2" />
+      </linearGradient>
+      <linearGradient id="g-env-side-r" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#d4a59b" />
+        <stop offset="1" stop-color="#e6bdb2" />
+      </linearGradient>
+      <linearGradient id="g-env-bottom" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#d9aca1" />
+        <stop offset="1" stop-color="#ecc7bd" />
+      </linearGradient>
+      <linearGradient id="g-env-top" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eac4ba" />
+        <stop offset="1" stop-color="#d3a398" />
+      </linearGradient>
+
+      <!-- Damask liner pattern (inside of envelope) -->
+      <pattern id="p-liner" width="48" height="48" patternUnits="userSpaceOnUse">
+        <rect width="48" height="48" fill="#f3e4cc" />
+        <path d="M24 0L48 24L24 48L0 24Z" fill="none" stroke="#c9a45c" stroke-opacity=".45" stroke-width=".8" />
+        <path d="M24 14c3 4 3 16 0 20c-3-4-3-16 0-20zM14 24c4-3 16-3 20 0c-4 3-16 3-20 0z" fill="#c9a45c" fill-opacity=".35" />
+        <circle cx="24" cy="24" r="1.6" fill="#b38a45" />
+        <circle cx="0" cy="0" r="1.2" fill="#b38a45" fill-opacity=".6" />
+        <circle cx="48" cy="0" r="1.2" fill="#b38a45" fill-opacity=".6" />
+        <circle cx="0" cy="48" r="1.2" fill="#b38a45" fill-opacity=".6" />
+        <circle cx="48" cy="48" r="1.2" fill="#b38a45" fill-opacity=".6" />
+      </pattern>
+
+      <filter id="f-flap-shadow" x="-10%" y="-10%" width="120%" height="130%">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#7a3f33" flood-opacity=".28" />
+      </filter>
+      <filter id="f-flap-shadow-up" x="-10%" y="-20%" width="120%" height="130%">
+        <feDropShadow dx="0" dy="-2" stdDeviation="4" flood-color="#7a3f33" flood-opacity=".22" />
+      </filter>
+
+      <!-- Leaf used by ornaments -->
+      <path id="leaf" d="M0 0C4-6 12-6 16 0C12 6 4 6 0 0Z" />
+
+      <!-- Filigree corner (top-left orientation) -->
+      <symbol id="ornament-corner" viewBox="0 0 160 160">
+        <g fill="none" stroke="url(#g-gold)" stroke-linecap="round">
+          <path d="M6 156V6H156" stroke-width="1.6" />
+          <path d="M14 128V14H128" stroke-width=".8" />
+          <path d="M14 14C40 20 52 34 50 50C48 64 32 64 30 54C28 46 38 42 42 48" stroke-width="1.4" />
+          <path d="M14 14C20 40 34 52 50 50C64 48 64 32 54 30C46 28 42 38 48 42" stroke-width="1.4" />
+          <path d="M50 50C70 40 80 24 100 24C114 24 120 32 114 38C110 42 103 38 106 33" stroke-width="1.2" />
+          <path d="M50 50C40 70 24 80 24 100C24 114 32 120 38 114C42 110 38 103 33 106" stroke-width="1.2" />
+          <path d="M100 24C118 24 130 18 142 14" stroke-width=".8" />
+          <path d="M24 100C24 118 18 130 14 142" stroke-width=".8" />
+        </g>
+        <g fill="url(#g-gold)">
+          <use href="#leaf" transform="translate(70 36) rotate(-28)" />
+          <use href="#leaf" transform="translate(74 40) rotate(18) scale(.8)" />
+          <use href="#leaf" transform="translate(36 70) rotate(-62)" />
+          <use href="#leaf" transform="translate(40 74) rotate(-108) scale(.8)" />
+          <circle cx="146" cy="14" r="1.8" />
+          <circle cx="14" cy="146" r="1.8" />
+          <rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" />
+        </g>
+        <g filter="url(#f-bevel)"><g transform="translate(62 62) rotate(-10)"><path d="M0 0C5.5 -6.6 15.4 -6.6 22 0C15.4 6.6 5.5 6.6 0 0Z" fill="url(#g-gold)" stroke="#3e2a0c" stroke-width=".45"/><path d="M1.76 0Q11 -0.66 19.8 0" fill="none" stroke="#3e2a0c" stroke-width=".5" opacity=".8"/></g><g transform="translate(62 62) rotate(100)"><path d="M0 0C5.5 -6.6 15.4 -6.6 22 0C15.4 6.6 5.5 6.6 0 0Z" fill="url(#g-gold)" stroke="#3e2a0c" stroke-width=".45"/><path d="M1.76 0Q11 -0.66 19.8 0" fill="none" stroke="#3e2a0c" stroke-width=".5" opacity=".8"/></g><g transform="translate(62 62) rotate(10)" stroke="#3e2a0c" stroke-width=".45"><path d="M0 0C-7.2 -3.6 -6.48 -12.24 -1.58 -11.76Q0 -10.56 1.58 -11.76C6.48 -12.24 7.2 -3.6 0 0Z" transform="rotate(0)" fill="url(#g-petal)"/><path d="M0 0C-7.2 -3.6 -6.48 -12.24 -1.58 -11.76Q0 -10.56 1.58 -11.76C6.48 -12.24 7.2 -3.6 0 0Z" transform="rotate(60)" fill="url(#g-petal)"/><path d="M0 0C-7.2 -3.6 -6.48 -12.24 -1.58 -11.76Q0 -10.56 1.58 -11.76C6.48 -12.24 7.2 -3.6 0 0Z" transform="rotate(120)" fill="url(#g-petal)"/><path d="M0 0C-7.2 -3.6 -6.48 -12.24 -1.58 -11.76Q0 -10.56 1.58 -11.76C6.48 -12.24 7.2 -3.6 0 0Z" transform="rotate(180)" fill="url(#g-petal)"/><path d="M0 0C-7.2 -3.6 -6.48 -12.24 -1.58 -11.76Q0 -10.56 1.58 -11.76C6.48 -12.24 7.2 -3.6 0 0Z" transform="rotate(240)" fill="url(#g-petal)"/><path d="M0 0C-7.2 -3.6 -6.48 -12.24 -1.58 -11.76Q0 -10.56 1.58 -11.76C6.48 -12.24 7.2 -3.6 0 0Z" transform="rotate(300)" fill="url(#g-petal)"/><path d="M0 0C-6 -2.66 -5.4 -9.06 -1.32 -8.7Q0 -7.81 1.32 -8.7C5.4 -9.06 6 -2.66 0 0Z" transform="rotate(36)" fill="url(#g-petal)"/><path d="M0 0C-6 -2.66 -5.4 -9.06 -1.32 -8.7Q0 -7.81 1.32 -8.7C5.4 -9.06 6 -2.66 0 0Z" transform="rotate(108)" fill="url(#g-petal)"/><path d="M0 0C-6 -2.66 -5.4 -9.06 -1.32 -8.7Q0 -7.81 1.32 -8.7C5.4 -9.06 6 -2.66 0 0Z" transform="rotate(180)" fill="url(#g-petal)"/><path d="M0 0C-6 -2.66 -5.4 -9.06 -1.32 -8.7Q0 -7.81 1.32 -8.7C5.4 -9.06 6 -2.66 0 0Z" transform="rotate(252)" fill="url(#g-petal)"/><path d="M0 0C-6 -2.66 -5.4 -9.06 -1.32 -8.7Q0 -7.81 1.32 -8.7C5.4 -9.06 6 -2.66 0 0Z" transform="rotate(324)" fill="url(#g-petal)"/><path d="M0 0C-4.32 -1.8 -3.89 -6.12 -0.95 -5.88Q0 -5.28 0.95 -5.88C3.89 -6.12 4.32 -1.8 0 0Z" transform="rotate(45)" fill="url(#g-petal-in)"/><path d="M0 0C-4.32 -1.8 -3.89 -6.12 -0.95 -5.88Q0 -5.28 0.95 -5.88C3.89 -6.12 4.32 -1.8 0 0Z" transform="rotate(135)" fill="url(#g-petal-in)"/><path d="M0 0C-4.32 -1.8 -3.89 -6.12 -0.95 -5.88Q0 -5.28 0.95 -5.88C3.89 -6.12 4.32 -1.8 0 0Z" transform="rotate(225)" fill="url(#g-petal-in)"/><path d="M0 0C-4.32 -1.8 -3.89 -6.12 -0.95 -5.88Q0 -5.28 0.95 -5.88C3.89 -6.12 4.32 -1.8 0 0Z" transform="rotate(315)" fill="url(#g-petal-in)"/><circle r="2.4" fill="url(#g-gold-r)"/><path d="M-1.2 0a1.2 1.2 0 1 1 1.44 0.96" fill="none" stroke="#3e2a0c" stroke-width=".6"/></g></g>
+      </symbol>
+
+      <!-- Horizontal flourish divider -->
+      <symbol id="ornament-divider" viewBox="0 0 240 24">
+        <g fill="none" stroke="url(#g-gold)" stroke-linecap="round" stroke-width="1">
+          <path d="M8 12H96" stroke="#a8843f" />
+          <path d="M144 12H232" stroke="#a8843f" />
+          <path d="M96 12C102 3 112 3 112 9C112 13 106 14 105 10" />
+          <path d="M144 12C138 21 128 21 128 15C128 11 134 10 135 14" />
+          <path d="M96 12C102 21 112 21 112 15C112 11 106 10 105 14" />
+          <path d="M144 12C138 3 128 3 128 9C128 13 134 14 135 10" />
+        </g>
+        <g fill="url(#g-gold)">
+          <rect x="116" y="8" width="8" height="8" transform="rotate(45 120 12)" />
+          <circle cx="6" cy="12" r="1.6" />
+          <circle cx="234" cy="12" r="1.6" />
+        </g>
+      </symbol>
+
+      <!-- Icons -->
+      <symbol id="ic-letter" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M17 30V9h30v21" />
+          <path d="M23 16h18M23 21h18M27 26h10" stroke-width="1.2" />
+          <path d="M8 27l24 17 24-17v28H8z" />
+          <path d="M8 55l19-14M56 55L37 41" />
+        </g>
+        <path d="M32 50s-6-3.6-6-7.6a3.2 3.2 0 0 1 6-1.6a3.2 3.2 0 0 1 6 1.6c0 4-6 7.6-6 7.6z" fill="currentColor" />
+      </symbol>
+
+      <symbol id="ic-gallery" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="8" y="14" width="30" height="36" rx="1.5" transform="rotate(-10 23 32)" />
+          <rect x="24" y="10" width="32" height="40" rx="1.5" transform="rotate(7 40 30)" fill="var(--icon-fill, #2f1a1e)" />
+          <rect x="28.5" y="15" width="23" height="23" transform="rotate(7 40 30)" stroke-width="1.2" />
+        </g>
+        <path d="M40 34s-6-3.6-6-7.6a3.2 3.2 0 0 1 6-1.6a3.2 3.2 0 0 1 6 1.6c0 4-6 7.6-6 7.6z" fill="currentColor" transform="rotate(7 40 30)" />
+      </symbol>
+
+      <symbol id="ic-rings" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="9" cy="14" r="5.5" /><circle cx="15" cy="14" r="5.5" />
+          <path d="M7 6.5L9 4l2 2.5" stroke-linejoin="round" />
+        </g>
+      </symbol>
+      <symbol id="ic-glass" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3h5l-.5 6a2 2 0 0 1-4 0zM7.5 11v8M5.5 19h4" />
+          <path d="M14 3h5l-.5 6a2 2 0 0 1-4 0zM16.5 11v8M14.5 19h4" />
+        </g>
+      </symbol>
+      <symbol id="ic-dinner" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <circle cx="12" cy="12.5" r="6" /><circle cx="12" cy="12.5" r="3.6" />
+          <path d="M3 4v4.5M3 8.5v11M2 4v3a1 1 0 0 0 2 0V4M21 4c-1.5 1-2 3-2 5h2v10.5" />
+        </g>
+      </symbol>
+      <symbol id="ic-calendar" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="1.5" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+          <path d="M12 17.2s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z" fill="currentColor" stroke="none" />
+        </g>
+      </symbol>
+      <symbol id="ic-pin" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></g>
+      </symbol>
+      <symbol id="ic-phone" viewBox="0 0 24 24">
+        <path d="M6.6 3.5l2.6 3.4-1.7 2.2a12 12 0 0 0 7.4 7.4l2.2-1.7 3.4 2.6-1.5 3A3 3 0 0 1 16 21 15 15 0 0 1 3 8a3 3 0 0 1 .6-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ic-envelope" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.2" /><path d="M3.5 6.5l8.5 7 8.5-7" /></g>
+      </symbol>
+      <symbol id="ic-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ic-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ic-music" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /></g>
+      </symbol>
+      <symbol id="ic-heart" viewBox="0 0 24 24">
+        <path d="M12 20s-8-4.8-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.2 12 20 12 20z" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Ambient gold dust -->
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <!-- Persistent ornate page frame (pages 2–4) -->
+  <div class="page-frame" aria-hidden="true">
+    <svg class="corner corner--tl"><use href="#ornament-corner" /></svg>
+    <svg class="corner corner--tr"><use href="#ornament-corner" /></svg>
+    <svg class="corner corner--bl"><use href="#ornament-corner" /></svg>
+    <svg class="corner corner--br"><use href="#ornament-corner" /></svg>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         1. COVER — 3D envelope
+         =================================================================== -->
+    <section class="view view--cover is-active" id="view-cover" aria-label="Wedding invitation envelope">
+      <div class="cover-head reveal">
+        <p class="eyebrow">You are cordially invited</p>
+        <h1 class="script-title gold-text" data-bind="couple">Cherry &amp; Arnav</h1>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="envelope-float">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Tap to open the invitation">
+
+            <!-- inside of the envelope (revealed when the four flaps unfold) -->
+            <div class="env-back">
+              <svg viewBox="0 0 600 400" preserveAspectRatio="none">
+                <rect width="600" height="400" fill="url(#p-liner)" />
+                <rect x="1.5" y="1.5" width="597" height="397" fill="none" stroke="#a8843f" stroke-width="3" />
+                <rect x="10" y="10" width="580" height="380" fill="none" stroke="#a8843f" stroke-width=".8" opacity=".7" />
+              </svg>
+            </div>
+
+            <!-- four flaps, each hinged on its outer edge -->
+            <div class="env-flap env-flap--left">
+              <svg class="env-flap__face env-flap__face--front" viewBox="0 0 304 400" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0L304 206L0 400Z" fill="url(#g-env-side)" filter="url(#f-flap-shadow)" />
+                <path d="M0 0L304 206L0 400" fill="none" stroke="url(#g-gold)" stroke-width="1.2" opacity=".6" />
+                <path d="M1.5 0V400" stroke="#a8843f" stroke-width="3" />
+              </svg>
+              <svg class="env-flap__face env-flap__face--back" viewBox="0 0 304 400" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M304 0L0 206L304 400Z" fill="url(#p-liner)" />
+                <path d="M304 0L0 206L304 400" fill="none" stroke="url(#g-gold)" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="env-flap env-flap--right">
+              <svg class="env-flap__face env-flap__face--front" viewBox="0 0 304 400" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M304 0L0 206L304 400Z" fill="url(#g-env-side-r)" filter="url(#f-flap-shadow)" />
+                <path d="M304 0L0 206L304 400" fill="none" stroke="url(#g-gold)" stroke-width="1.2" opacity=".6" />
+                <path d="M302.5 0V400" stroke="#a8843f" stroke-width="3" />
+              </svg>
+              <svg class="env-flap__face env-flap__face--back" viewBox="0 0 304 400" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0L304 206L0 400Z" fill="url(#p-liner)" />
+                <path d="M0 0L304 206L0 400" fill="none" stroke="url(#g-gold)" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="env-flap env-flap--bottom">
+              <svg class="env-flap__face env-flap__face--front" viewBox="0 0 600 235" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 235L282 13Q300 0 318 13L600 235Z" fill="url(#g-env-bottom)" filter="url(#f-flap-shadow-up)" />
+                <path d="M0 235L282 13Q300 0 318 13L600 235" fill="none" stroke="url(#g-gold)" stroke-width="2" stroke-linecap="round" />
+                <path d="M36 235L284 37Q300 25 316 37L564 235" fill="none" stroke="url(#g-gold)" stroke-width=".8" stroke-dasharray="2 5" stroke-linecap="round" />
+                <path d="M0 233.5H600" stroke="#a8843f" stroke-width="3" />
+              </svg>
+              <svg class="env-flap__face env-flap__face--back" viewBox="0 0 600 235" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0L282 222Q300 235 318 222L600 0Z" fill="url(#p-liner)" />
+                <path d="M0 0L282 222Q300 235 318 222L600 0" fill="none" stroke="url(#g-gold)" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="env-flap env-flap--top">
+              <svg class="env-flap__face env-flap__face--front" viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0H600L322 226Q300 244 278 226Z" fill="url(#g-env-top)" filter="url(#f-flap-shadow)" />
+                <path d="M3 2H597L322 226Q300 244 278 226Z" fill="none" stroke="url(#g-gold)" stroke-width="2" />
+                <path d="M42 12H558L318 206Q300 220 282 206Z" fill="none" stroke="url(#g-gold)" stroke-width=".8" stroke-dasharray="2 5" stroke-linecap="round" />
+                <path d="M0 1.5H600" stroke="#a8843f" stroke-width="3" />
+              </svg>
+              <svg class="env-flap__face env-flap__face--back" viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 250H600L322 24Q300 6 278 24Z" fill="url(#p-liner)" />
+                <path d="M0 250H600L322 24Q300 6 278 24Z" fill="none" stroke="url(#g-gold)" stroke-width="2" />
+              </svg>
+            </div>
+
+            <!-- oval seal with couple photo -->
+            <div class="seal" id="seal">
+              <div class="seal__photo"><img data-bind-src="couplePhoto" src="assets/images/couple.svg" alt="The bride and groom" /></div>
+              <svg class="seal__frame" viewBox="0 0 280 360" aria-hidden="true">
+  <defs>
+    <linearGradient id="fr-cx" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d48a"/><stop offset=".3" stop-color="#d39b3e"/>
+      <stop offset=".6" stop-color="#a86e22"/><stop offset=".85" stop-color="#6f4612"/><stop offset="1" stop-color="#4a2e08"/>
+    </linearGradient>
+    <linearGradient id="fr-cc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6a4311"/><stop offset=".35" stop-color="#9c6620"/>
+      <stop offset=".7" stop-color="#cf963c"/><stop offset="1" stop-color="#ebc47a"/>
+    </linearGradient>
+    <linearGradient id="fr-hi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0c2" stop-opacity=".95"/><stop offset=".45" stop-color="#f4d58b" stop-opacity=".35"/><stop offset="1" stop-color="#f4d58b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fr-orn" cx=".38" cy=".3" r=".85">
+      <stop offset="0" stop-color="#f5d48f"/><stop offset=".4" stop-color="#c98f38"/><stop offset=".8" stop-color="#7f5016"/><stop offset="1" stop-color="#4b2f0a"/>
+    </radialGradient>
+    <radialGradient id="fr-lobe" cx=".5" cy=".1" r=".95">
+      <stop offset="0" stop-color="#f7dca0"/><stop offset=".45" stop-color="#c38a33"/><stop offset="1" stop-color="#61400f"/>
+    </radialGradient>
+    <filter id="fr-bevel" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="2.2" specularConstant=".7" specularExponent="20" lighting-color="#fff2cc" result="s">
+        <feDistantLight azimuth="225" elevation="45"/>
+      </feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/>
+    </filter>
+  </defs>
+  <g filter="url(#fr-bevel)">
+    <ellipse cx="140" cy="186" rx="88.5" ry="118.5" fill="none" stroke="url(#fr-cx)" stroke-width="9.5" />
+    <ellipse cx="140" cy="186" rx="90.2" ry="120.2" fill="none" stroke="url(#fr-hi)" stroke-width="2.6" />
+    <ellipse cx="140" cy="186" rx="93.3" ry="123.3" fill="none" stroke="#3d2608" stroke-width="0.9" opacity=".55"/>
+    <ellipse cx="140" cy="186" rx="83.6" ry="113.6" fill="none" stroke="#3d2608" stroke-width="0.7" opacity=".4"/>
+    <ellipse cx="140" cy="186" rx="80.4" ry="110.4" fill="none" stroke="url(#fr-cc)" stroke-width="6" />
+    <ellipse cx="140" cy="186" rx="76.7" ry="106.7" fill="none" stroke="#f0cc84" stroke-width="1.9" stroke-dasharray="0 3.1" stroke-linecap="round" opacity=".9"/>
+    <ellipse cx="140" cy="186" rx="73.4" ry="103.4" fill="none" stroke="url(#fr-cx)" stroke-width="4.4" />
+    <ellipse cx="140" cy="186" rx="71.1" ry="101.1" fill="none" stroke="#3d2608" stroke-width="1" opacity=".6"/>
+  </g>
+  <g filter="url(#fr-bevel)">
+    <g transform="translate(140 69) rotate(0) scale(1)"><g transform="translate(19 4) rotate(6)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(-19 4) rotate(174)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(22 3) rotate(0) scale(0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(-22 3) rotate(0) scale(-0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(0 3) rotate(-72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(0)"><path d="M0 0C-7.6 -9.1 -4.18 -20.8 0 -26C4.18 -20.8 7.6 -9.1 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.14 -13 0 -23.4" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><ellipse cx="0" cy="1" rx="5.6" ry="7.5" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M-2.6 -4Q0 -6.5 2.6 -4" fill="none" stroke="#fff0c4" stroke-width=".7" opacity=".7"/><path d="M-7 7Q0 22 7 7Q0 10.5 -7 7Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/></g>
+    <g transform="translate(140 303) rotate(180) scale(1)"><g transform="translate(19 4) rotate(6)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(-19 4) rotate(174)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(22 3) rotate(0) scale(0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(-22 3) rotate(0) scale(-0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(0 3) rotate(-72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(0)"><path d="M0 0C-7.6 -9.1 -4.18 -20.8 0 -26C4.18 -20.8 7.6 -9.1 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.14 -13 0 -23.4" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><ellipse cx="0" cy="1" rx="5.6" ry="7.5" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M-2.6 -4Q0 -6.5 2.6 -4" fill="none" stroke="#fff0c4" stroke-width=".7" opacity=".7"/><path d="M-7 7Q0 22 7 7Q0 10.5 -7 7Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/></g>
+    <g transform="translate(51 186) rotate(-90) scale(0.9)"><g transform="translate(19 4) rotate(6)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(-19 4) rotate(174)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(22 3) rotate(0) scale(0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(-22 3) rotate(0) scale(-0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(0 3) rotate(-72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(0)"><path d="M0 0C-7.6 -9.1 -4.18 -20.8 0 -26C4.18 -20.8 7.6 -9.1 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.14 -13 0 -23.4" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><ellipse cx="0" cy="1" rx="5.6" ry="7.5" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M-2.6 -4Q0 -6.5 2.6 -4" fill="none" stroke="#fff0c4" stroke-width=".7" opacity=".7"/><path d="M-7 7Q0 22 7 7Q0 10.5 -7 7Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/></g>
+    <g transform="translate(229 186) rotate(90) scale(0.9)"><g transform="translate(19 4) rotate(6)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(-19 4) rotate(174)"><path d="M0 0C4.6 -8.6 12.65 -7.04 14.26 -2.74C17.25 -6.26 21.85 -3.91 23 0C18.4 1.96 12.65 4.3 9.2 2.35C6.9 4.69 2.3 3.52 0 0Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M1.38 0Q10.35 -1.96 20.24 -0.39" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".7"/></g><g transform="translate(22 3) rotate(0) scale(0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(-22 3) rotate(0) scale(-0.19 -0.19)"><path d="M-119.53 -40.49L-110.49 -41.59L-101.67 -42.96L-92.99 -44.18L-84.49 -45.07L-76.16 -45.55L-68.01 -45.55L-60 -45.04L-52.1 -44.01L-44.25 -42.49L-36.4 -40.51L-28.48 -38.11L-20.46 -35.37L-12.3 -32.38L-4.18 -29.31L-0.87 -27.62L1.7 -25.84L3.91 -23.93L5.77 -21.92L7.28 -19.88L8.47 -17.85L9.37 -15.85L9.99 -13.92L10.38 -12.09L10.56 -10.38L10.57 -8.8L10.43 -7.35L10.18 -6.05L9.84 -4.89L9.43 -3.87L8.99 -2.97L8.52 -2.2L8.05 -1.53L7.59 -0.96L7.14 -0.47L6.71 -0.05L6.31 0.32L5.93 0.65L5.58 0.95L5.24 1.22L4.92 1.48L4.61 1.73L4.3 1.97L3.98 2.21L3.65 2.43L3.31 2.65L2.94 2.85L2.55 3.03L2.12 3.18L1.68 3.3L1.2 3.37L0.71 3.39L0.2 3.35L-0.32 3.25L-0.83 3.08L-1.34 2.83L-1.82 2.51L-2.27 2.11L-2.67 1.63L-3.01 1.08L-3.28 0.47L-3.47 -0.21L-3.56 -0.94L-3.55 -1.71L-3.42 -2.52L-3.18 -3.37L-2.8 -4.28L-2.26 -5.08L-1.62 -5.07L-1.02 -5L-0.37 -4.84L0.37 -7.91L-0.46 -8.11L-1.41 -8.23L-2.4 -8.24L-3.53 -8.86L-4.85 -9.41L-6.31 -9.68L-7.87 -9.71L-9.49 -9.47L-11.15 -8.98L-12.81 -8.22L-14.42 -7.18L-15.95 -5.88L-17.36 -4.32L-18.61 -2.51L-19.66 -0.47L-20.47 1.78L-21.02 4.21L-21.26 6.79L-21.18 9.47L-20.75 12.22L-19.96 14.99L-18.8 17.73L-17.26 20.39L-15.35 22.92L-13.08 25.28L-10.46 27.4L-7.53 29.24L-4.3 30.76L-0.82 31.91L2.87 32.65L6.72 32.96L10.67 32.79L14.67 32.14L18.67 30.99L22.58 29.34L26.36 27.18L29.93 24.54L33.24 21.42L36.21 17.85L38.8 13.88L40.95 9.54L42.6 4.89L43.71 -0.02L44.25 -5.13L44.18 -10.36L43.49 -15.65L42.15 -20.92L40.18 -26.09L37.56 -31.08L34.33 -35.82L30.49 -40.22L26.09 -44.22L21.16 -47.75L15.77 -50.72L9.97 -53.09L4.18 -54.69L-4.84 -56.96L-13.82 -59.04L-22.94 -60.85L-32.17 -62.26L-41.46 -63.13L-50.76 -63.38L-60 -62.96L-69.14 -61.85L-78.12 -60.07L-86.94 -57.69L-95.58 -54.79L-104.05 -51.45L-112.36 -47.75L-120.47 -43.51Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.37"/><circle cx="0" cy="-6.38" r="10.53" fill="url(#fr-orn)" stroke="#3d2608" stroke-width="2.11"/></g><g transform="translate(0 3) rotate(-72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(72)"><path d="M0 0C-6 -4.9 -3.3 -11.2 0 -14C3.3 -11.2 6 -4.9 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q0.9 -7 0 -12.6" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(48)"><path d="M0 0C-6.8 -6.47 -3.74 -14.8 0 -18.5C3.74 -14.8 6.8 -6.47 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.02 -9.25 0 -16.65" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(-24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(24)"><path d="M0 0C-7.2 -7.87 -3.96 -18 0 -22.5C3.96 -18 7.2 -7.87 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.08 -11.25 0 -20.25" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><g transform="translate(0 3) rotate(0)"><path d="M0 0C-7.6 -9.1 -4.18 -20.8 0 -26C4.18 -20.8 7.6 -9.1 0 0Z" fill="url(#fr-lobe)" stroke="#3d2608" stroke-width=".4"/><path d="M0 -3Q1.14 -13 0 -23.4" fill="none" stroke="#3d2608" stroke-width=".5" opacity=".5"/></g><ellipse cx="0" cy="1" rx="5.6" ry="7.5" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/><path d="M-2.6 -4Q0 -6.5 2.6 -4" fill="none" stroke="#fff0c4" stroke-width=".7" opacity=".7"/><path d="M-7 7Q0 22 7 7Q0 10.5 -7 7Z" fill="url(#fr-orn)" stroke="#3d2608" stroke-width=".45"/></g>
+  </g>
+</svg>
+            </div>
+          </div>
+          <div class="envelope-shadow"></div>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="tapHint">
+        <span class="tap-hint__line"></span>
+        <span class="tap-hint__text">Tap to open</span>
+        <span class="tap-hint__line"></span>
+      </p>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===================================================================
+         2. CHOOSE — two options
+         =================================================================== -->
+    <section class="view view--choose" id="view-choose" aria-label="Choose what to view">
+      <div class="choose">
+        <p class="eyebrow reveal">The wedding of</p>
+        <h2 class="choose__names reveal">
+          <span class="script-title gold-text" data-bind="first">Cherry</span>
+          <span class="choose__amp">&amp;</span>
+          <span class="script-title gold-text" data-bind="second">Arnav</span>
+        </h2>
+        <p class="choose__date reveal" data-bind="dateDots">26 · 12 · 2026</p>
+        <svg class="divider reveal"><use href="#ornament-divider" /></svg>
+
+        <div class="options">
+          <button class="option reveal" type="button" data-go="invitation">
+            <span class="option__icon"><svg><use href="#ic-letter" /></svg></span>
+            <span class="option__title">The Invitation</span>
+            <span class="option__desc">Details, schedule &amp; countdown</span>
+            <span class="option__cta">Open <svg><use href="#ic-arrow-right" /></svg></span>
+          </button>
+          <button class="option reveal" type="button" data-go="gallery">
+            <span class="option__icon"><svg><use href="#ic-gallery" /></svg></span>
+            <span class="option__title">Our Moments</span>
+            <span class="option__desc">A glimpse of our love story</span>
+            <span class="option__cta">View <svg><use href="#ic-arrow-right" /></svg></span>
+          </button>
+        </div>
+        <p class="choose__hashtag reveal" data-bind="hashtag"></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. INVITATION
+         =================================================================== -->
+    <section class="view view--invitation" id="view-invitation" aria-label="Invitation details">
+      <article class="card">
+        <div class="monogram reveal" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="56" fill="none" stroke="url(#g-gold)" stroke-width="1.4" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#g-gold)" stroke-width=".6" stroke-dasharray="1 4" stroke-linecap="round" />
+          </svg>
+          <span class="monogram__letters gold-text" data-bind="initials">C&amp;A</span>
+        </div>
+
+        <p class="intro reveal" data-bind="intro"></p>
+
+        <h2 class="couple reveal">
+          <span class="couple__name script-title gold-text" data-bind="first"></span>
+          <span class="couple__amp">&amp;</span>
+          <span class="couple__name script-title gold-text" data-bind="second"></span>
+        </h2>
+
+        <p class="request reveal" data-bind="request"></p>
+
+        <div class="date-block reveal" aria-label="Wedding date">
+          <span class="date-block__side" data-bind="weekday"></span>
+          <span class="date-block__day">
+            <span class="date-block__month" data-bind="month"></span>
+            <span class="date-block__num gold-text" data-bind="day"></span>
+            <span class="date-block__year" data-bind="year"></span>
+          </span>
+          <span class="date-block__side" data-bind="time"></span>
+        </div>
+
+        <div class="venue reveal">
+          <p class="venue__name" data-bind="venueName"></p>
+          <p class="venue__address" data-bind="venueAddress"></p>
+          <a class="btn btn--ghost btn--sm" data-bind-href="mapUrl" target="_blank" rel="noopener">
+            <svg><use href="#ic-pin" /></svg><span>View Map</span>
+          </a>
+        </div>
+
+        <svg class="divider reveal"><use href="#ornament-divider" /></svg>
+
+        <!-- Countdown -->
+        <section class="block reveal" aria-label="Countdown">
+          <h3 class="block__title">Counting down to forever</h3>
+          <div class="countdown" id="countdown">
+            <div class="countdown__item"><span class="countdown__num" data-cd="days">00</span><span class="countdown__label">Days</span></div>
+            <div class="countdown__item"><span class="countdown__num" data-cd="hours">00</span><span class="countdown__label">Hours</span></div>
+            <div class="countdown__item"><span class="countdown__num" data-cd="minutes">00</span><span class="countdown__label">Minutes</span></div>
+            <div class="countdown__item"><span class="countdown__num" data-cd="seconds">00</span><span class="countdown__label">Seconds</span></div>
+          </div>
+          <p class="countdown__done" id="countdownDone" hidden>Today we say “I do”. Thank you for celebrating with us!</p>
+          <button class="btn btn--ghost btn--sm" type="button" id="addToCalendar">
+            <svg><use href="#ic-calendar" /></svg><span>Add to Calendar</span>
+          </button>
+        </section>
+
+        <svg class="divider reveal"><use href="#ornament-divider" /></svg>
+
+        <!-- Schedule -->
+        <section class="block reveal" aria-label="Schedule">
+          <h3 class="block__title">Order of the Day</h3>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+
+        <svg class="divider reveal"><use href="#ornament-divider" /></svg>
+
+        <!-- Families -->
+        <section class="block reveal" aria-label="Families">
+          <h3 class="block__title">With the blessing of</h3>
+          <div class="families">
+            <div class="family">
+              <span class="family__label">Bride’s Parents</span>
+              <span class="family__names" data-bind="brideParents"></span>
+            </div>
+            <span class="families__sep" aria-hidden="true"><svg><use href="#ic-heart" /></svg></span>
+            <div class="family">
+              <span class="family__label">Groom’s Parents</span>
+              <span class="family__names" data-bind="groomParents"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dress code -->
+        <section class="block reveal" aria-label="Dress code" data-hide-if-empty="dressCode">
+          <h3 class="block__title">Dress Code</h3>
+          <p class="block__text" data-bind="dressCode"></p>
+        </section>
+
+        <svg class="divider reveal"><use href="#ornament-divider" /></svg>
+
+        <!-- RSVP -->
+        <section class="block reveal" aria-label="RSVP">
+          <h3 class="block__title">Kindly Reply</h3>
+          <p class="block__text">Please let us know if you can join us by <strong data-bind="rsvpDeadline"></strong></p>
+          <div class="rsvp-actions">
+            <a class="btn btn--gold" data-bind-href="rsvpUrl" target="_blank" rel="noopener"><svg><use href="#ic-envelope" /></svg><span>RSVP Online</span></a>
+            <a class="btn btn--ghost" data-bind-href="rsvpPhoneHref"><svg><use href="#ic-phone" /></svg><span data-bind="rsvpPhone"></span></a>
+            <a class="btn btn--ghost" data-bind-href="rsvpEmailHref"><svg><use href="#ic-envelope" /></svg><span data-bind="rsvpEmail"></span></a>
+          </div>
+        </section>
+
+        <blockquote class="quote reveal" data-bind="quote"></blockquote>
+        <p class="closing reveal" data-bind="closing"></p>
+        <p class="signature script-title gold-text reveal" data-bind="couple"></p>
+        <p class="hashtag reveal" data-bind="hashtag"></p>
+      </article>
+
+      <nav class="page-nav reveal" aria-label="Page navigation">
+        <button class="btn btn--ghost" type="button" data-go="choose"><svg><use href="#ic-arrow-left" /></svg><span>Back</span></button>
+        <button class="btn btn--gold" type="button" data-go="gallery"><span>View Our Moments</span><svg><use href="#ic-arrow-right" /></svg></button>
+      </nav>
+    </section>
+
+    <!-- ===================================================================
+         4. GALLERY
+         =================================================================== -->
+    <section class="view view--gallery" id="view-gallery" aria-label="Wedding photo gallery">
+      <header class="gallery-head">
+        <p class="eyebrow reveal">Our love story</p>
+        <h2 class="script-title gold-text gallery-head__title reveal">Our Moments</h2>
+        <svg class="divider reveal"><use href="#ornament-divider" /></svg>
+        <p class="gallery-head__quote reveal" data-bind="galleryQuote"></p>
+      </header>
+
+      <div class="gallery" id="gallery"></div>
+
+      <nav class="page-nav reveal" aria-label="Page navigation">
+        <button class="btn btn--ghost" type="button" data-go="choose"><svg><use href="#ic-arrow-left" /></svg><span>Back</span></button>
+        <button class="btn btn--gold" type="button" data-go="invitation"><span>Read the Invitation</span><svg><use href="#ic-arrow-right" /></svg></button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox__btn lightbox__close" type="button" aria-label="Close"><svg><use href="#ic-close" /></svg></button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo"><svg><use href="#ic-arrow-left" /></svg></button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="" />
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Next photo"><svg><use href="#ic-arrow-right" /></svg></button>
+  </div>
+
+  <!-- Music toggle (shown only if WEDDING.music is set) -->
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play music" hidden>
+    <svg><use href="#ic-music" /></svg>
+  </button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

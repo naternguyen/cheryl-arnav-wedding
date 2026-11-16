@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".38" r=".85">
+      <stop offset="0" stop-color="#fdf0ea"/><stop offset="1" stop-color="#ecc7bb"/>
+    </radialGradient>
+    <pattern id="d" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="24" r="2.4" fill="#b8924a" fill-opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#d)"/>
+  <rect x="30" y="30" width="540" height="740" fill="none" stroke="#b8924a" stroke-opacity=".55" stroke-width="2.4"/>
+  <rect x="39" y="39" width="522" height="722" fill="none" stroke="#b8924a" stroke-opacity=".3" stroke-width="1.2"/>
+  
+  <g fill="none" stroke="#b8924a" stroke-width="5.3999999999999995" opacity=".85">
+    <circle cx="274.8" cy="352" r="60"/>
+    <circle cx="325.2" cy="352" r="60"/>
+  </g>
+  <path d="M262.8 284.8 l12 -13.2 l12 13.2 l-12 9.6z" fill="#e9d29a" stroke="#b8924a" stroke-width="1.7999999999999998"/>
+  <text x="300" y="484" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="45" fill="#8a6a3c">Bride &amp; Groom</text>
+  <text x="300" y="532" text-anchor="middle" font-family="Georgia, serif" font-size="19.2" letter-spacing="4.8" fill="#a58a63">REPLACE WITH YOUR PHOTO</text>
+</svg>

@@ -656,14 +656,35 @@ body.is-cover::before { opacity: 1; }
 .view--gallery {
   padding: calc(var(--corner) * .5 + var(--frame-inset)) clamp(18px, 5vw, 48px) calc(var(--corner) * .45 + var(--frame-inset) + 20px);
 }
+.view--invitation {
+  /* plain dark page behind the artwork card (the card's former colour) */
+  background: linear-gradient(180deg, rgba(62, 34, 40, .88), rgba(40, 21, 26, .94));
+}
+.view--gallery {
+  /* Photo backdrop (set from config.js via --page-bg); the gradient keeps text legible on top */
+  background-color: #2e1a1f;
+  background-image:
+    linear-gradient(180deg, rgba(30, 14, 18, .5) 0%, rgba(30, 14, 18, .18) 22%, rgba(30, 14, 18, .18) 70%, rgba(30, 14, 18, .6) 100%),
+    var(--page-bg, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
 .card {
   position: relative;
   width: min(720px, 100%);
   margin: 0 auto;
-  padding: clamp(36px, 6vw, 72px) clamp(20px, 6vw, 72px);
+  padding: 0;
   text-align: center;
-  background: var(--surface);
+  background: #4a1b1e;            /* velvet colour, shows until the artwork loads */
+  /* Type on the artwork follows the reference design: cream/ivory text (no gold foil),
+     a thin flowing script and tracked Garamond capitals. */
+  --font-script: "Great Vibes", "Pinyon Script", cursive;
+  --font-caps: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  --ink: #f6ecdd;
+  --ink-soft: #dfcfba;
+  --gold-dark: #ecdcc3;
   box-shadow:
     0 0 0 1px var(--line),
     0 0 0 8px var(--mat),
@@ -676,7 +697,100 @@ body.is-cover::before { opacity: 1; }
   inset: 12px;
   border: 1px solid rgba(201, 164, 92, .28);
   pointer-events: none;
+  z-index: 1;
 }
+
+/* ---- Artwork card: the invitation is painted on the curtain/heart image ---- */
+.card__hero {
+  position: relative;
+  aspect-ratio: 507 / 910;              /* proportions of the artwork */
+  container-type: inline-size;
+  background: var(--card-art, none) center / 100% 100% no-repeat;
+  overflow: hidden;
+}
+.card__hero > * { position: absolute; left: 0; right: 0; margin: 0; }
+/* top of the artwork: two short lines above the heart */
+.card__hero .intro-lead,
+.card__hero .intro {
+  padding: 0 18%;
+  font-weight: 600;
+  font-size: clamp(9px, 2.5vw, 17px); font-size: 2.5cqw;   /* CỠ CHỮ: 2 nhóm chữ trên trái tim */
+  letter-spacing: .28em;
+  line-height: 1.7;
+  color: #efdfc9;
+  text-shadow: 0 1px 6px rgba(20, 5, 8, .7);
+}
+.card__hero .intro-lead { top: 5.5%; }
+.card__hero .intro { top: 16.5%; }
+.card__hero .intro-lead .vi,
+.card__hero .intro .vi { font-family: var(--font-caps); text-transform: uppercase; }
+/* the heart window: names in cream script, like the original */
+.card__hero .couple {
+  top: 30%; height: 40%;                /* centred in the heart opening of the artwork */
+  margin: 0;
+  padding: 0 24%;
+  justify-content: center;
+  gap: 1cqw;
+}
+.card__hero .couple__name {
+  font-size: clamp(20px, 7vw, 51px); font-size: 7cqw;   /* CỠ CHỮ: tên cô dâu chú rể trong trái tim */
+  line-height: 1.12;
+  text-wrap: balance;
+  background: none;
+  animation: none;
+  color: #f7ecdc;
+  -webkit-text-fill-color: #f7ecdc;
+  text-shadow: 0 2px 14px rgba(10, 20, 8, .75), 0 0 2px rgba(10, 20, 8, .6);
+}
+.card__hero .couple__amp {
+  font-size: clamp(14px, 5vw, 36px); font-size: 5cqw;
+  color: #e9d6a9;
+  text-shadow: 0 1px 8px rgba(10, 20, 8, .7);
+}
+/* below the heart, on the velvet */
+.card__hero .request {
+  top: 80.5%;
+  margin: 0;
+  max-width: none;
+  padding: 0 24%;                       /* keeps clear of the flowers on the right */
+  font-size: clamp(11px, 3.6vw, 25px); font-size: 3.6cqw;
+  line-height: 1.5;
+  color: #efdfc9;
+  text-shadow: 0 1px 6px rgba(20, 5, 8, .7);
+}
+/* rest of the card: continues the artwork (bridge strip, then a tall seamless tile) */
+.card__body {
+  --edge-l: 15%;                        /* text inset from the left / right garlands */
+  --edge-r: 15%;
+  position: relative;
+  padding: clamp(22px, 3vw, 36px) calc(var(--edge-r) + 8px) clamp(36px, 6vw, 64px) calc(var(--edge-l) + 8px);
+  background-color: #4a1b1e;
+  background-image: var(--card-bridge, none), var(--card-body, none);
+  background-size: 100% auto, 100% auto;
+  background-position: top center, top center;
+  background-repeat: no-repeat, repeat-y;
+}
+@media (max-width: 640px) {
+  .card__body { --edge-l: 14%; --edge-r: 14%; }
+  .card .block__title { font-size: 34px; }
+  .card .countdown__label { font-size: 9px; letter-spacing: .12em; }
+}
+/* cream type: no gold foil on the artwork */
+.card .gold-text {
+  background: none;
+  animation: none;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+}
+.card .block__title { font-size: clamp(40px, 2vw + 30px, 58px); line-height: 1.15; color: var(--ink); text-wrap: balance; }
+.card .date-block__num { font-weight: 300; }
+.card .eyebrow { font-weight: 600; font-size: clamp(12px, .55vw + 9px, 15px); }
+.card .date-block__side { font-weight: 600; font-size: clamp(13px, .5vw + 11px, 17px); }
+.card .date-block__month, .card .date-block__year { font-weight: 600; font-size: clamp(14px, .4vw + 15px, 24px); }   /* CỠ CHỮ: "Tháng 2 · February" và năm */
+.card .countdown__label { font-weight: 600; font-size: clamp(10px, .3vw + 9px, 13px); }
+.card .venue__name { font-weight: 600; font-size: clamp(17px, .6vw + 14px, 22px); letter-spacing: .18em; }
+.card .timeline__time { font-weight: 600; }
+.card .btn { font-weight: 600; font-size: clamp(13px, .3vw + 12px, 15px); }
 
 .monogram {
   position: relative;
@@ -1112,3 +1226,89 @@ body.is-cover::before { opacity: 1; }
   }
   .sparkles { display: none; }
 }
+
+/* ---- artwork card: small-screen adjustments (kept last so they win) ---- */
+@media (max-width: 640px) {
+  /* the narrower text column: stack weekday / day / time instead of three columns */
+  .card .date-block { grid-template-columns: 1fr; gap: 10px; max-width: 230px; }
+  .card .date-block__side { font-size: 12px; letter-spacing: .32em; padding: .55em 0; }
+}
+
+/* ---- bilingual text inside the invitation: Vietnamese first, English underneath ---- */
+.card .vi,
+.card .en { display: block; }
+.card .en {
+  margin-top: .25em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: .8em;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+.card__hero .intro-lead .en,
+.card__hero .intro .en { font-size: 1.22em; letter-spacing: .04em; margin-top: .35em; }
+.card__hero .request .en { margin-top: .5em; font-size: .9em; }
+/* section titles: Vietnamese in script, English as tracked capitals */
+.card .block__title .en {
+  margin-top: .15em;
+  font-family: var(--font-caps);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(11px, .4vw + 9px, 14px);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+.card .date-block__side .en { font-size: 1.15em; letter-spacing: .06em; margin-top: .25em; }   /* CỠ CHỮ: "Thursday", "5:30 PM" (so với dòng tiếng Việt) */
+.card .countdown__label .en { margin-top: .1em; font-size: .95em; letter-spacing: .06em; }
+.card .timeline__title .en { font-weight: 400; font-size: .85em; }
+.card .countdown__done .en,
+.card .block__text .en,
+.card .quote .en,
+.card .closing .en { margin-top: .4em; }
+.card .btn { white-space: normal; text-align: center; line-height: 1.25; }
+/* bilingual buttons: Vietnamese caps, English small italic underneath */
+.card .btn__label { display: flex; flex-direction: column; align-items: center; }
+.card .btn .en { margin-top: .15em; font-size: .95em; letter-spacing: .06em; text-transform: none; color: inherit; opacity: .85; }
+.card .venue__name { text-wrap: balance; }
+/* parents: bilingual role on top, name underneath */
+.card .family__names { display: flex; flex-direction: column; gap: .7rem; }
+.card .parent { display: flex; flex-direction: column; gap: .1rem; }
+.card .parent__role {
+  font-family: var(--font-caps);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.card .parent__name { font-size: 1.08em; color: var(--ink); }
+.card .signature { text-wrap: balance; font-size: clamp(34px, 2vw + 26px, 52px); }
+
+/* long full names on the cover: keep each name on one line where it fits */
+.cover-head .nm { display: inline-block; white-space: nowrap; }
+.cover-head h1 { text-wrap: balance; }
+.cover-head .script-title { font-size: clamp(28px, 4.3vw + 12px, 72px); }   /* full names must fit one line each */
+
+/* ---- second page (choose): bilingual, Vietnamese first ---- */
+.view--choose { --font-caps: "Cormorant Garamond", Georgia, serif; }   /* Cinzel has no Vietnamese accents */
+.view--choose .eyebrow, .view--choose .option__title, .view--choose .option__cta { font-weight: 600; }
+.view--choose .vi, .view--choose .en { display: block; }
+.view--choose .en { margin-top: .2em; font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  text-transform: none; letter-spacing: .03em; font-size: .85em; opacity: .85; }
+.view--choose .eyebrow .en { font-size: 1.15em; }
+
+/* ---- headings in Playfair Display: compact letters, Vietnamese accents ---- */
+.card .venue__name,
+.view--choose .option__title .vi {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.card .venue__name { font-size: clamp(19px, .6vw + 16px, 24px); }
+.view--choose .option__title .vi { font-size: 1.15em; }
+.view--choose .choose__date { font-size: clamp(18px, .6vw + 15px, 22px); }   /* CỠ CHỮ: ngày trang 2 */
+.cover-head .script-title { font-size: clamp(44px, 6vw + 16px, 84px); }     /* short names fit again */

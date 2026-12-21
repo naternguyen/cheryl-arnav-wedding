@@ -7,103 +7,129 @@
      on the long edge, JPG/WebP, < 400 KB each.
    - Date: use ISO format with your time-zone offset, e.g. Vietnam = +07:00.
    - Leave a field as "" to hide that line on the page.
+   - Bilingual text: most fields accept either a plain string or
+     { vi: "…", en: "…" }. Vietnamese is shown first, English underneath.
+     Use \n for a line break.
    ========================================================================== */
 
 window.WEDDING = {
   /* ---------- The couple ---------- */
+  // firstName is what the invitation shows (cover, heart, signature).
+  // shortName is shown on the second page (the "choose" page) only.
   bride: {
-    firstName: "Cherry",
-    fullName: "Cherry",
-    parents: "Mr. Nguyen Van A & Mrs. Tran Thi B",
+    shortName: "Cheryl",
+    firstName: "Nguyễn Hà Châu-Tiwari",
+    fullName: "Nguyễn Hà Châu-Tiwari",
+    parents: [
+      { role: { vi: "Bố", en: "Father" }, name: "Nguyễn Quang Huy" },
+      { role: { vi: "Mẹ", en: "Mother" }, name: "Ngô Thị Nhung" },
+    ],
   },
   groom: {
-    firstName: "Arnav",
-    fullName: "Arnav",
-    parents: "Mr. Le Van C & Mrs. Pham Thi D",
+    shortName: "Arnav",
+    firstName: "Arnav Tiwari",
+    fullName: "Arnav Tiwari",
+    parents: [
+      { role: { vi: "Bố", en: "Father" }, name: "Achintya Kumar Tiwari" },
+      { role: { vi: "Cố mẫu", en: "Late mother" }, name: "Surjeet Tiwari" },
+    ],
   },
 
   /* Order of names in headings: "bride-first" or "groom-first" */
   nameOrder: "bride-first",
 
   /* Shown in the oval seal on the envelope */
-  couplePhoto: "assets/images/couple.svg",
+  couplePhoto: "assets/images/seal-couple.jpg",   // cropped from WeddingPhoto7
+
+  /* ---------- Artwork ---------- */
+  // The invitation card is painted ON this artwork: the names sit inside the
+  // heart, the rest of the text continues below on velvet with flowers along
+  // the sides (text inset: --edge-l / --edge-r in css/style.css).
+  //   hero:   portrait image (507x910 proportions) for the top of the card
+  //   bridge: short strip that continues the hero's last rows into the body
+  //   body:   seamless tall tile repeated for the rest of the card
+  // Leave a field "" to drop that layer (all "" = plain dark card).
+  invitationArtwork: {
+    hero: "assets/images/art-hero.jpg",
+    bridge: "assets/images/art-bridge.jpg",
+    body: "assets/images/art-body.jpg",
+  },
+  // Full-screen backdrop behind the album ("" = plain theme background).
+  galleryBackground: "assets/images/bg-gallery.jpg",
 
   /* ---------- Date & time ---------- */
-  // Main event start (used for the countdown and "Add to calendar")
-  dateISO: "2026-12-26T17:00:00+07:00",
+  // Main event start = guest arrival (used for the countdown and the calendar entry)
+  dateISO: "2027-02-25T17:30:00+07:00",
   // Duration in hours for the calendar entry
-  durationHours: 5,
+  durationHours: 4,
   timeZoneLabel: "GMT+7",
 
   /* ---------- Wording ---------- */
   invitation: {
-    intro: "Together with their families",
-    request:
-      "request the honour of your presence at the celebration of their marriage",
-    quote:
-      "“So they are no longer two, but one.”",
-    closing: "Your presence is the greatest gift of all.",
-    dressCode: "Black Tie Optional · Ivory, Blush & Champagne tones",
+    // Two short groups above the heart
+    introLead: { vi: "Với tất cả niềm vui\nvà yêu thương", en: "With full hearts and so much love" },
+    intro: { vi: "Cùng hai bên gia đình", en: "Together with their families" },
+    // Below the heart
+    request: {
+      vi: "trân trọng kính mời quý khách tới dự\nlễ thành hôn của chúng tôi",
+      en: "request the honour of your presence\nat the celebration of their marriage",
+    },
+    quote: "",   // "" = không hiện câu trích dẫn
+    closing: {
+      vi: "Sự hiện diện của quý khách là món quà quý giá nhất đối với chúng tôi.",
+      en: "Your presence is the greatest gift of all.",
+    },
   },
 
   /* ---------- Schedule (add / remove items freely) ---------- */
+  // icon: "rings" · "glass" · "dinner" · "heart". place is optional.
   events: [
-    {
-      icon: "rings",
-      title: "Wedding Ceremony",
-      time: "5:00 PM",
-      place: "The Grand Ballroom",
-    },
-    {
-      icon: "glass",
-      title: "Cocktail Hour",
-      time: "6:00 PM",
-      place: "Garden Terrace",
-    },
-    {
-      icon: "dinner",
-      title: "Dinner & Reception",
-      time: "7:00 PM",
-      place: "The Grand Ballroom",
-    },
+    { icon: "glass", time: "17:30", title: { vi: "Đón khách", en: "Guest reception" } },
+    { icon: "rings", time: "18:00", title: { vi: "Làm lễ thành hôn", en: "Wedding ceremony" } },
+    { icon: "dinner", time: "18:15", title: { vi: "Khai mạc tiệc cưới", en: "Reception opening" } },
   ],
 
   /* ---------- Venue ---------- */
   venue: {
-    name: "The Reverie Saigon",
-    address: "22-36 Nguyen Hue Boulevard, District 1, Ho Chi Minh City",
+    name: { vi: "Khách sạn Daewoo Hà Nội", en: "Hanoi Daewoo Hotel" },
+    address: "360 P. Kim Mã, Giảng Võ, Hà Nội",
     // Any Google Maps share link
-    mapUrl: "https://maps.google.com/?q=The+Reverie+Saigon",
+    mapUrl: "https://share.google/qBzM6T5JUPErC6JVp",
   },
 
   /* ---------- RSVP ---------- */
+  // How to create the form and read the answers: see HUONG-DAN.md
   rsvp: {
-    deadline: "December 10, 2026",
-    // Google Form / Typeform link. Leave "" to hide the button.
-    url: "https://forms.gle/your-rsvp-form",
-    phone: "+84 900 000 000",
+    deadline: { vi: "10/02/2027", en: "February 10, 2027" },
+    // Google Form link (https://forms.gle/…). Leave "" to hide the button.
+    url: "https://forms.gle/SGj3AZTKQywUnEFe7",
+    phone: "",   // "" hides the phone button
     email: "",
   },
 
   /* ---------- Gallery ---------- */
   // Order matters. "caption" is optional.
   gallery: [
-    { src: "assets/images/gallery-1.svg", caption: "Where it all began" },
-    { src: "assets/images/gallery-2.svg", caption: "Golden hour" },
-    { src: "assets/images/gallery-3.svg", caption: "The proposal" },
-    { src: "assets/images/gallery-4.svg", caption: "Forever starts now" },
-    { src: "assets/images/gallery-5.svg", caption: "Hand in hand" },
-    { src: "assets/images/gallery-6.svg", caption: "Our little world" },
+    { src: "assets/images/photo-01.jpg", caption: "The little things" },
+    { src: "assets/images/photo-02.jpg", caption: "Hand in hand" },
+    { src: "assets/images/photo-03.jpg", caption: "Golden hour" },
+    { src: "assets/images/photo-04.jpg", caption: "Where it all began" },
+    { src: "assets/images/photo-05.jpg", caption: "Swept off my feet" },
+    { src: "assets/images/photo-06.jpg", caption: "On top of the world" },
+    { src: "assets/images/photo-07.jpg", caption: "Forever starts now" },
+    { src: "assets/images/photo-08.jpg", caption: "Into the sunset" },
+    { src: "assets/images/photo-09.jpg", caption: "Our song" },
   ],
   galleryQuote:
     "“Every love story is beautiful, but ours is our favourite.”",
 
   /* ---------- Background music (optional) ---------- */
-  // e.g. "assets/audio/our-song.mp3" — leave "" to hide the music button.
-  // Music starts when the guest taps the envelope (browsers block autoplay).
-  music: "",
+  // MP3 in assets/audio/ — leave "" to hide the music button. How to change it: HUONG-DAN.md
+  // Music starts when the guest taps the envelope (browsers block autoplay) and loops.
+  // wedding-theme.mp3 = original piece rendered by tools/compose_music.py
+  music: "assets/audio/wedding-theme.mp3",
 
   /* ---------- Misc ---------- */
-  hashtag: "#CherryAndArnav",
-  siteTitle: "Cherry & Arnav — Wedding Invitation",
+  hashtag: "#CherylAndArnav",
+  siteTitle: "Cheryl & Arnav — Thiệp cưới · Wedding Invitation",
 };

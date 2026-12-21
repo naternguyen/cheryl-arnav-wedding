@@ -5,3 +5,5 @@ Thumbs.db
 .netlify/
 node_modules/
 *.log
+# raw uploads (large zips / originals) — processed copies live in assets/images/
+used_images/

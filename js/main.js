@@ -13,6 +13,7 @@
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
     "August", "September", "October", "November", "December"];
   const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const WEEKDAYS_VI = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 
   /* ------------------------------------------------------------------------
      1. Data → DOM
@@ -29,6 +30,7 @@
     return {
       year: y, month: mo, day: d, weekday,
       time: `${h12}:${String(mi).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`,
+      time24: `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}`,
     };
   }
 
@@ -36,6 +38,9 @@
     const brideFirst = W.nameOrder !== "groom-first";
     const first = brideFirst ? W.bride.firstName : W.groom.firstName;
     const second = brideFirst ? W.groom.firstName : W.bride.firstName;
+    const short = (p) => p.shortName || p.firstName;
+    const firstShort = brideFirst ? short(W.bride) : short(W.groom);
+    const secondShort = brideFirst ? short(W.groom) : short(W.bride);
     const wc = parseWallClock(W.dateISO);
     const rsvp = W.rsvp || {};
     const inv = W.invitation || {};
@@ -43,25 +48,29 @@
     return {
       first,
       second,
+      firstShort,
+      coupleShort: `${firstShort} & ${secondShort}`,
+      secondShort,
       couple: `${first} & ${second}`,
       initials: `${first.charAt(0)}&${second.charAt(0)}`,
       dateDots: wc ? `${String(wc.day).padStart(2, "0")} · ${String(wc.month).padStart(2, "0")} · ${wc.year}` : "",
-      weekday: wc ? WEEKDAYS[wc.weekday] : "",
+      weekday: wc ? { vi: WEEKDAYS_VI[wc.weekday], en: WEEKDAYS[wc.weekday] } : "",
       day: wc ? String(wc.day) : "",
-      month: wc ? MONTHS[wc.month - 1] : "",
+      month: wc ? `Tháng ${wc.month} · ${MONTHS[wc.month - 1]}` : "",
       year: wc ? String(wc.year) : "",
-      time: wc ? `at ${wc.time}` : "",
+      time: wc ? { vi: wc.time24, en: wc.time } : "",
+      introLead: inv.introLead,
       intro: inv.intro,
       request: inv.request,
       quote: inv.quote,
       closing: inv.closing,
-      dressCode: inv.dressCode,
       venueName: W.venue && W.venue.name,
       venueAddress: W.venue && W.venue.address,
       mapUrl: W.venue && W.venue.mapUrl,
       brideParents: W.bride.parents,
       groomParents: W.groom.parents,
-      rsvpDeadline: rsvp.deadline,
+      rsvpDeadlineVi: isBi(rsvp.deadline) ? rsvp.deadline.vi : rsvp.deadline,
+      rsvpDeadlineEn: isBi(rsvp.deadline) ? rsvp.deadline.en : rsvp.deadline,
       rsvpUrl: rsvp.url,
       rsvpPhone: rsvp.phone,
       rsvpPhoneHref: rsvp.phone ? `tel:${rsvp.phone.replace(/[^\d+]/g, "")}` : "",
@@ -76,12 +85,27 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const AMP = '<span class="amp">&amp;</span>';
 
+  // Bilingual text: a plain string, or { vi, en }. "\n" = line break.
+  function isBi(v) { return !!v && typeof v === "object" && !Array.isArray(v) && ("vi" in v || "en" in v); }
+  const lines = (s) => esc(s).replace(/\n/g, "<br>");
+  const biHtml = (v) => isBi(v)
+    ? [v.vi && `<span class="vi" lang="vi">${lines(v.vi)}</span>`, v.en && `<span class="en" lang="en">${lines(v.en)}</span>`]
+      .filter(Boolean).join("")
+    : lines(v || "");
+  const plain = (v, sep = " / ") => (isBi(v) ? [v.vi, v.en].filter(Boolean).join(sep) : String(v || "")).replace(/\n/g, " ");
+  const parentsHtml = (list) => Array.isArray(list)
+    ? list.map((p) => `<span class="parent"><span class="parent__role">${isBi(p.role)
+      ? `<span lang="vi">${esc(p.role.vi)}</span> · <span lang="en">${esc(p.role.en)}</span>` : esc(p.role || "")}</span>`
+      + `<span class="parent__name">${esc(p.name)}</span></span>`).join("")
+    : esc(list || "").replace(/ &amp; /g, "<br>&amp; ");
+
   // Some fields get light HTML formatting (styled "&", line breaks).
   const RICH = {
-    couple: (d) => `${esc(d.first)} ${AMP} ${esc(d.second)}`,
+    couple: (d) => `<span class="nm">${esc(d.first)}</span> ${AMP} <span class="nm">${esc(d.second)}</span>`,
     initials: (d) => `${esc(d.first.charAt(0))}${AMP}${esc(d.second.charAt(0))}`,
-    brideParents: (d) => esc(d.brideParents).replace(/ &amp; /g, "<br>&amp; "),
-    groomParents: (d) => esc(d.groomParents).replace(/ &amp; /g, "<br>&amp; "),
+    coupleShort: (d) => `<span class="nm">${esc(d.firstShort)}</span> ${AMP} <span class="nm">${esc(d.secondShort)}</span>`,
+    brideParents: (d) => parentsHtml(d.brideParents),
+    groomParents: (d) => parentsHtml(d.groomParents),
   };
 
   function bind(data) {
@@ -89,7 +113,8 @@
       const key = el.dataset.bind;
       const v = data[key];
       if (v && RICH[key]) el.innerHTML = RICH[key](data);
-      else if (v) el.textContent = v;
+      else if (isBi(v)) el.innerHTML = biHtml(v);
+      else if (v) el.innerHTML = lines(v);          // escaped; "\n" becomes a line break
       else if (v !== undefined) (el.closest(".btn") || el).hidden = true;
     });
     $$("[data-bind-href]").forEach((el) => {
@@ -116,8 +141,9 @@
         <span class="timeline__icon"><svg><use href="#ic-${ev.icon || "heart"}"/></svg></span>
         <span class="timeline__info"><span class="timeline__title"></span><span class="timeline__place"></span></span>`;
       $(".timeline__time", li).textContent = ev.time || "";
-      $(".timeline__title", li).textContent = ev.title || "";
-      $(".timeline__place", li).textContent = ev.place || "";
+      $(".timeline__title", li).innerHTML = biHtml(ev.title);
+      if (ev.place) $(".timeline__place", li).innerHTML = biHtml(ev.place);
+      else $(".timeline__place", li).remove();
       list.appendChild(li);
     });
     if (!list.children.length) list.closest(".block").hidden = true;
@@ -311,9 +337,10 @@
     const start = new Date(W.dateISO);
     const end = new Date(start.getTime() + (W.durationHours || 4) * 36e5);
     const data = buildData();
-    const title = `Wedding of ${data.couple}`;
-    const location = [W.venue.name, W.venue.address].filter(Boolean).join(", ");
-    const details = `${W.invitation.request || ""}\n${W.venue.mapUrl || ""}`;
+    const title = `Lễ cưới · Wedding: ${data.couple}`;
+    const venueName = isBi(W.venue.name) ? `${W.venue.name.vi} (${W.venue.name.en})` : W.venue.name;
+    const location = [venueName, plain(W.venue.address)].filter(Boolean).join(", ");
+    const details = `${plain(W.invitation.request, "\n")}\n${W.venue.mapUrl || ""}`;
 
     if (/android/i.test(navigator.userAgent)) {
       const url = "https://calendar.google.com/calendar/render?action=TEMPLATE"
@@ -417,8 +444,18 @@
     musicBtn.hidden = false;
     musicBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      disarmAutoplay();
       if (audio.paused) startMusic();
       else { audio.pause(); setPlaying(false); }
+    });
+
+    // Autoplay: try as soon as the page opens. Browsers usually refuse until the
+    // guest touches the page, so the first tap / click / key anywhere starts it.
+    const FIRST = ["pointerdown", "touchend", "click", "keydown"];
+    function onFirstGesture() { disarmAutoplay(); if (audio.paused) startMusic(); }
+    function disarmAutoplay() { FIRST.forEach((t) => document.removeEventListener(t, onFirstGesture, true)); }
+    audio.play().then(() => { setPlaying(true); disarmAutoplay(); }).catch(() => {
+      FIRST.forEach((t) => document.addEventListener(t, onFirstGesture, true));
     });
   }
 
@@ -442,6 +479,13 @@
      Init
      ------------------------------------------------------------------------ */
   bind(buildData());
+  // Artwork / backdrops from config.js. Absolute URLs: browsers resolve url()
+  // inside custom properties against the stylesheet, not the page.
+  const cssUrl = (src) => `url("${new URL(src, location.href).href}")`;
+  const art = W.invitationArtwork || {};
+  [["--card-art", art.hero], ["--card-bridge", art.bridge], ["--card-body", art.body]]
+    .forEach(([prop, src]) => { if (src) $("#view-invitation").style.setProperty(prop, cssUrl(src)); });
+  if (W.galleryBackground) $("#view-gallery").style.setProperty("--page-bg", cssUrl(W.galleryBackground));
   renderTimeline();
   renderGallery();
   startCountdown();

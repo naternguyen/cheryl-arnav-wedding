@@ -1,4 +1,4 @@
-# Cherry & Arnav — Clickable Wedding Invitation
+# Cheryl & Arnav — Clickable Wedding Invitation
 
 A static site: plain HTML, CSS and JS. There is no build step and nothing to install.
 
@@ -13,13 +13,15 @@ chau-wedding/
     └── audio/          # (optional) background music
 ```
 
+> Hướng dẫn tiếng Việt cho RSVP và nhạc nền: [HUONG-DAN.md](HUONG-DAN.md)
+
 ## 1. Edit the content
 
 Open `js/config.js` and change:
 
 | Field | Purpose |
 |---|---|
-| `bride`, `groom` | Short name (shown in large script), full name, parents |
+| `bride`, `groom` | `shortName` (second page only), `firstName` (cover, invitation), full name, parents |
 | `nameOrder` | `"bride-first"` or `"groom-first"` |
 | `dateISO` | Event time, **including the time-zone offset**: `2026-12-26T17:00:00+07:00` |
 | `events` | Order of the day. `icon`: `rings` · `glass` · `dinner` · `heart` |
@@ -27,7 +29,11 @@ Open `js/config.js` and change:
 | `rsvp` | Google Form link, phone, email (leave `""` to hide) |
 | `gallery` | List of wedding photos plus captions |
 | `couplePhoto` | Photo shown inside the oval seal on the envelope |
-| `music` | Path to an mp3 (leave `""` to hide the music button) |
+| `invitationArtwork` | Artwork the invitation card is painted on: `hero` (portrait image for the top), `bridge` (short strip continuing it), `body` (tall seamless tile for the rest). Text inset: `--edge-l`/`--edge-r` in `css/style.css` |
+| `invitation.introLead`, `invitation.intro` | The two short groups above the heart (`\n` = line break) |
+| Bilingual text | Most text fields take a string or `{ vi: "…", en: "…" }`: Vietnamese first, English underneath |
+| `galleryBackground` | Full-screen photo backdrop behind the album (`""` = plain theme) |
+| `music` | Path to an mp3 (leave `""` to hide the music button). Changing it: `HUONG-DAN.md` |
 
 **Photos:** put the files in `assets/images/` (e.g. `couple.jpg`, `01.jpg`...) and update the paths in `config.js`.
 - Seal photo: portrait (3:4), with the faces in the middle.
@@ -97,8 +103,9 @@ Buy a domain (about 250k VND/year for a `.com`), then:
 
 ## 4. Checklist before sending to guests
 
-- [ ] Replaced every placeholder photo (`couple.svg`, `gallery-*.svg`)
+- [x] Replaced the gallery placeholders (`photo-01.jpg` … `photo-09.jpg`)
+- [x] Replaced the seal placeholder (`seal-couple.jpg`, from WeddingPhoto7)
 - [ ] Checked names, parents, date, time zone and venue in `config.js`
-- [ ] The RSVP link works (Google Form)
+- [ ] The RSVP link works (Google Form): see `HUONG-DAN.md`
 - [ ] Opened it on a real phone (iOS Safari plus Android Chrome / the Zalo in-app browser)
 - [ ] Set `og:image` to an absolute URL and tested the preview by sharing the link in Zalo/Messenger

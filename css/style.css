@@ -1549,7 +1549,7 @@ body.is-cover::before { opacity: 1; }
 
     /* 2. Tiêu đề Đếm ngược ngày vui */
     .card .block[aria-label="Countdown"] .block__title {
-        font-size: 34px;
+        font-size: 40px;
         line-height: 1.2;
     }
 
@@ -1572,7 +1572,7 @@ body.is-cover::before { opacity: 1; }
     .card .timeline__time {
         grid-column: 1;
         grid-row: 1;
-        font-size: 14px;
+        font-size: 20px;
         font-weight: 600;
         text-align: right;
         white-space: nowrap;
@@ -1587,8 +1587,8 @@ body.is-cover::before { opacity: 1; }
     }
 
     .card .timeline__icon svg {
-        width: 15px;
-        height: 15px;
+        width: 24px;
+        height: 24px;
     }
 
     /* Nội dung bên phải */
@@ -1601,13 +1601,13 @@ body.is-cover::before { opacity: 1; }
 
     /* Đón khách / Làm lễ thành hôn */
     .card .timeline__title {
-        font-size: 16px;
+        font-size: 20px;
         line-height: 1.25;
     }
 
     /* Guest reception / Wedding ceremony */
     .card .timeline__title .en {
-        font-size: 1.25em;
+        font-size: 1.35em;
         line-height: 1.2;
     }
 }

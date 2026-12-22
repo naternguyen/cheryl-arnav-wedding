@@ -1572,7 +1572,7 @@ body.is-cover::before { opacity: 1; }
     .card .timeline__time {
         grid-column: 1;
         grid-row: 1;
-        font-size: 20px;
+        font-size: 18px;
         font-weight: 600;
         text-align: right;
         white-space: nowrap;
@@ -1582,13 +1582,13 @@ body.is-cover::before { opacity: 1; }
     .card .timeline__icon {
         grid-column: 2;
         grid-row: 1;
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
     }
 
     .card .timeline__icon svg {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
     }
 
     /* Nội dung bên phải */
@@ -1607,9 +1607,22 @@ body.is-cover::before { opacity: 1; }
 
     /* Guest reception / Wedding ceremony */
     .card .timeline__title .en {
-        font-size: 1.35em;
+        font-size: 0.9em;
         line-height: 1.2;
     }
 }
 
+@media screen and (max-width: 640px) {
+
+    /* 17:30 */
+    .card .date-block__side:last-child {
+        font-size: 26px !important;
+        line-height: 1.4;
+    }
+
+    /* 5:30 PM */
+    .card .date-block__side:last-child .en {
+        font-size: 0.85em !important;
+    }
+}
     

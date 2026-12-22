@@ -591,7 +591,7 @@ body.is-cover::before { opacity: 1; }
   color: #4a2a2f;
 }
 .option__desc {
-  font-style: italic;
+  font-family: var(--font-caps);
   color: #6a4446;
   font-size: clamp(14px, .4vw + 12px, 18px);
   line-height: 1.35;
@@ -726,7 +726,7 @@ body.is-cover::before { opacity: 1; }
 .card__hero .intro .vi { font-family: var(--font-caps); text-transform: uppercase; }
 /* the heart window: names in cream script, like the original */
 .card__hero .couple {
-  top: 30%; height: 40%;                /* centred in the heart opening of the artwork */
+  top: 29%; height: 40%;                /* centred in the heart opening of the artwork */
   margin: 0;
   padding: 0 24%;
   justify-content: center;
@@ -749,14 +749,18 @@ body.is-cover::before { opacity: 1; }
 }
 /* below the heart, on the velvet */
 .card__hero .request {
-  top: 80.5%;
+  top: 82%;
   margin: 0;
   max-width: none;
   padding: 0 24%;                       /* keeps clear of the flowers on the right */
-  font-size: clamp(11px, 3.6vw, 25px); font-size: 3.6cqw;
+  font-size: clamp(11px, 3.6vw, 18px); font-size: 3.6cqw;
   line-height: 1.5;
   color: #efdfc9;
   text-shadow: 0 1px 6px rgba(20, 5, 8, .7);
+}
+.card__hero .request .vi {
+  font-size: 0.85em;
+  font-style: normal;
 }
 /* rest of the card: continues the artwork (bridge strip, then a tall seamless tile) */
 .card__body {
@@ -1310,5 +1314,5 @@ body.is-cover::before { opacity: 1; }
 }
 .card .venue__name { font-size: clamp(19px, .6vw + 16px, 24px); }
 .view--choose .option__title .vi { font-size: 1.15em; }
-.view--choose .choose__date { font-size: clamp(18px, .6vw + 15px, 22px); }   /* CỠ CHỮ: ngày trang 2 */
+.view--choose .choose__date { font-size: clamp(28px, .6vw + 15px, 28px); }   /* CỠ CHỮ: ngày trang 2 */
 .cover-head .script-title { font-size: clamp(44px, 6vw + 16px, 84px); }     /* short names fit again */

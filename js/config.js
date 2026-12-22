@@ -18,7 +18,7 @@ window.WEDDING = {
   // shortName is shown on the second page (the "choose" page) only.
   bride: {
     shortName: "Cheryl",
-    firstName: "Nguyễn Hà Châu-Tiwari",
+    firstName: "Nguyễn Hà Châu\nTiwari",
     fullName: "Nguyễn Hà Châu-Tiwari",
     parents: [
       { role: { vi: "Bố", en: "Father" }, name: "Nguyễn Quang Huy" },
@@ -67,12 +67,15 @@ window.WEDDING = {
   /* ---------- Wording ---------- */
   invitation: {
     // Two short groups above the heart
-    introLead: { vi: "Với tất cả niềm vui\nvà yêu thương", en: "With full hearts and so much love" },
-    intro: { vi: "Cùng hai bên gia đình", en: "Together with their families" },
+    introLead: {
+      vi: "Với tất cả yêu thương\nvà lòng biết ơn\ntừ hai gia đình",
+      en: "With love and heartfelt gratitude\nfrom both families"
+    },
+    intro: "",
     // Below the heart
     request: {
-      vi: "trân trọng kính mời quý khách tới dự\nlễ thành hôn của chúng tôi",
-      en: "request the honour of your presence\nat the celebration of their marriage",
+      vi: "Sẽ là niềm vinh hạnh của chúng tôi\nkhi có quý khách hiện diện trong\nngày trọng đại này.",
+      en: "It would be our pleasure to have you with us on this special day."
     },
     quote: "",   // "" = không hiện câu trích dẫn
     closing: {
@@ -100,7 +103,7 @@ window.WEDDING = {
   /* ---------- RSVP ---------- */
   // How to create the form and read the answers: see HUONG-DAN.md
   rsvp: {
-    deadline: { vi: "10/02/2027", en: "February 10, 2027" },
+    deadline: { vi: "01/01/2027", en: "January 1, 2027" },
     // Google Form link (https://forms.gle/…). Leave "" to hide the button.
     url: "https://forms.gle/SGj3AZTKQywUnEFe7",
     phone: "",   // "" hides the phone button

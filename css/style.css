@@ -682,9 +682,12 @@ body.is-cover::before { opacity: 1; }
      a thin flowing script and tracked Garamond capitals. */
   --font-script: "Great Vibes", "Pinyon Script", cursive;
   --font-caps: "Cormorant Garamond", "Cinzel", Georgia, serif;
-  --ink: #f6ecdd;
+  /* --ink: #f6ecdd;
   --ink-soft: #dfcfba;
-  --gold-dark: #ecdcc3;
+  --gold-dark: #ecdcc3; */
+  --ink: #ffffff;
+  --ink-soft: #ffffff;
+  --gold-dark: #ffffff;
   box-shadow:
     0 0 0 1px var(--line),
     0 0 0 8px var(--mat),
@@ -720,7 +723,11 @@ body.is-cover::before { opacity: 1; }
   color: #efdfc9;
   text-shadow: 0 1px 6px rgba(20, 5, 8, .7);
 }
-.card__hero .intro-lead { top: 5.5%; }
+.card__hero .intro-lead { 
+  top: 4.5%; 
+  left: 3%;
+  right: -3%;
+}
 .card__hero .intro { top: 16.5%; }
 .card__hero .intro-lead .vi,
 .card__hero .intro .vi { font-family: var(--font-caps); text-transform: uppercase; }
@@ -786,14 +793,18 @@ body.is-cover::before { opacity: 1; }
   color: var(--ink);
   -webkit-text-fill-color: var(--ink);
 }
-.card .block__title { font-size: clamp(40px, 2vw + 30px, 58px); line-height: 1.15; color: var(--ink); text-wrap: balance; }
+/* .card .block__title { font-size: clamp(40px, 2vw + 30px, 58px); line-height: 1.15; color: var(--ink); text-wrap: balance; } */
+.card .block__title {
+    font-size: clamp(42px, 6vw, 64px);
+    line-height: 1.2;
+}
 .card .date-block__num { font-weight: 300; }
 .card .eyebrow { font-weight: 600; font-size: clamp(12px, .55vw + 9px, 15px); }
-.card .date-block__side { font-weight: 600; font-size: clamp(13px, .5vw + 11px, 17px); }
+.card .date-block__side { font-weight: 600; font-size: clamp(16px, .5vw + 11px, 17px); }
 .card .date-block__month, .card .date-block__year { font-weight: 600; font-size: clamp(14px, .4vw + 15px, 24px); }   /* CỠ CHỮ: "Tháng 2 · February" và năm */
 .card .countdown__label { font-weight: 600; font-size: clamp(10px, .3vw + 9px, 13px); }
 .card .venue__name { font-weight: 600; font-size: clamp(17px, .6vw + 14px, 22px); letter-spacing: .18em; }
-.card .timeline__time { font-weight: 600; }
+.card .timeline__time { font-weight: 600; font-size: 26px;}
 .card .btn { font-weight: 600; font-size: clamp(13px, .3vw + 12px, 15px); }
 
 .monogram {
@@ -982,7 +993,7 @@ body.is-cover::before { opacity: 1; }
 }
 .timeline__icon svg { width: 24px; height: 24px; }
 .timeline__info { text-align: left; line-height: 1.3; }
-.timeline__title { display: block; font-weight: 600; color: var(--ink); }
+.timeline__title { display: block; font-weight: 600; color: var(--ink); font-size: 24px;}
 .timeline__place { display: block; font-style: italic; color: var(--ink-soft); font-size: .92em; }
 
 /* families */
@@ -995,7 +1006,7 @@ body.is-cover::before { opacity: 1; }
 .family { display: flex; flex-direction: column; gap: .3rem; }
 .family__label {
   font-family: var(--font-caps);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: .25em;
   text-transform: uppercase;
   color: var(--gold-dark);
@@ -1265,9 +1276,14 @@ body.is-cover::before { opacity: 1; }
   text-transform: uppercase;
   color: var(--gold-dark);
 }
-.card .date-block__side .en { font-size: 1.15em; letter-spacing: .06em; margin-top: .25em; }   /* CỠ CHỮ: "Thursday", "5:30 PM" (so với dòng tiếng Việt) */
+.card .block__title .en {
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+}
+.card .date-block__side .en { font-size: 1.25em; letter-spacing: .06em; margin-top: .25em; }   /* CỠ CHỮ: "Thursday", "5:30 PM" (so với dòng tiếng Việt) */
 .card .countdown__label .en { margin-top: .1em; font-size: .95em; letter-spacing: .06em; }
-.card .timeline__title .en { font-weight: 400; font-size: .85em; }
+.card .timeline__title .en { font-weight: 400; font-size: .90em; }
 .card .countdown__done .en,
 .card .block__text .en,
 .card .quote .en,
@@ -1316,3 +1332,205 @@ body.is-cover::before { opacity: 1; }
 .view--choose .option__title .vi { font-size: 1.15em; }
 .view--choose .choose__date { font-size: clamp(28px, .6vw + 15px, 28px); }   /* CỠ CHỮ: ngày trang 2 */
 .cover-head .script-title { font-size: clamp(44px, 6vw + 16px, 84px); }     /* short names fit again */
+/* Đồng bộ font toàn bộ Date Block */
+.card .date-block__month,
+.card .date-block__num,
+.card .date-block__year,
+.card .date-block__side,
+.card .date-block__side .en {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: normal;
+}
+
+/* Tháng */
+.card .date-block__month {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+/* Ngày: 25 */
+.card .date-block__num {
+    font-size: clamp(64px, 8vw, 96px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Năm: 2027 */
+.card .date-block__year {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+/* Thứ và thời gian */
+.card .date-block__side {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+}
+
+/* Tiếng Anh */
+.card .date-block__side .en {
+    font-size: 0.9em;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+.card__hero .request,
+.card__hero .request .vi,
+.card__hero .request .en {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+/* Tên khách sạn - Tiếng Việt */
+.card .venue__name {
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+/* Tên khách sạn - Tiếng Anh */
+.card .venue__name .en {
+    font-size: 0.85em;
+}
+
+/* Địa chỉ khách sạn */
+.card .venue__address {
+    font-size: 22px;
+    line-height: 1.5;
+}
+/* Đổi lời mở đầu tiếng Việt sang màu trắng */
+.card__hero .intro-lead .vi {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Bố · Father / Mẹ · Mother / Cố mẫu · Late mother */
+.card .parent__role {
+    font-size: 13px;
+}
+
+/* Tên bố mẹ */
+.card .parent__name {
+    font-size: 22px;
+}
+
+/* Nhà gái / Nhà trai */
+.card .family__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+/* Tiếng Việt */
+.card .family__label [lang="vi"] {
+    display: block;
+    font-size: 1em;
+}
+
+/* Tiếng Anh - nhỏ hơn và xuống dòng */
+.card .family__label [lang="en"] {
+    display: block;
+    font-size: 0.75em;
+    line-height: 1.3;
+}
+
+/* Nhà gái / Nhà trai */
+.card .family__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+/* Tiếng Việt */
+.card .family__label [lang="vi"] {
+    display: block;
+    font-size: 1em;
+}
+
+/* Tiếng Anh - nhỏ hơn và xuống dòng */
+.card .family__label [lang="en"] {
+    display: block;
+    font-size: 0.75em;
+    line-height: 1.3;
+}
+.card .family__label {
+    margin-bottom: 25px;
+}
+.card .block[aria-label="Families"] .block__title .en {
+    font-size: 18px;
+}
+
+/* Lễ thành hôn của */
+.view--choose .eyebrow .vi {
+    font-size: 22px;
+}
+
+/* The wedding of */
+.view--choose .eyebrow .en {
+    font-size: 22px;
+}
+
+/* Song ngữ trang mở đầu */
+.cover-head__invitation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+/* Tiếng Việt */
+.cover-head__invitation [lang="vi"] {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+/* Tiếng Anh */
+.cover-head__invitation [lang="en"] {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+}
+
+/* TRÂN TRỌNG KÍNH MỜI */
+.cover-head__invitation [lang="vi"] {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* You are cordially invited - giữ font cũ */
+.cover-head__invitation [lang="en"] {
+    font-size: 14px;
+    letter-spacing: 0.15em;
+}
+
+/* Tiêu đề tiếng Việt */
+.view--choose .option__title .vi {
+    font-size: clamp(20px, 3vw, 28px);
+}
+
+/* Tiêu đề tiếng Anh */
+.view--choose .option__title .en {
+    font-size: clamp(16px, 2vw, 22px);
+}
+
+.view--choose .option__title {
+    line-height: 1.3;
+}
+
+.view--choose .option__cta {
+    margin-top: 16px;
+}

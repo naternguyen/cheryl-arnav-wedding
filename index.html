@@ -247,8 +247,14 @@
          =================================================================== -->
     <section class="view view--cover is-active" id="view-cover" aria-label="Wedding invitation envelope">
       <div class="cover-head reveal">
-        <p class="eyebrow">You are cordially invited</p>
-        <h1 class="script-title gold-text" data-bind="coupleShort">Cheryl &amp; Arnav</h1>
+        <p class="eyebrow cover-head__invitation">
+          <span lang="vi">Trân trọng kính mời</span>
+          <span lang="en">You are cordially invited</span>
+        </p>
+
+        <h1 class="script-title gold-text" data-bind="coupleShort">
+          Cheryl &amp; Arnav
+        </h1>
       </div>
 
       <div class="scene" id="scene">
@@ -392,13 +398,13 @@
           <button class="option reveal" type="button" data-go="invitation">
             <span class="option__icon"><svg><use href="#ic-letter" /></svg></span>
             <span class="option__title"><span class="vi" lang="vi">Thư mời</span><span class="en" lang="en">The Invitation</span></span>
-            <span class="option__desc"><span class="vi" lang="vi">Thông tin, chương trình &amp; đếm ngược</span><span class="en" lang="en">Details, schedule &amp; countdown</span></span>
+            <!-- <span class="option__desc"><span class="vi" lang="vi">Thông tin, chương trình &amp; đếm ngược</span><span class="en" lang="en">Details, schedule &amp; countdown</span></span> -->
             <span class="option__cta">Mở · <span lang="en">Open</span> <svg><use href="#ic-arrow-right" /></svg></span>
           </button>
           <button class="option reveal" type="button" data-go="gallery">
             <span class="option__icon"><svg><use href="#ic-gallery" /></svg></span>
             <span class="option__title"><span class="vi" lang="vi">Khoảnh khắc của chúng tôi</span><span class="en" lang="en">Our Moments</span></span>
-            <span class="option__desc"><span class="vi" lang="vi">Một chút về chuyện tình của chúng tôi</span><span class="en" lang="en">A glimpse of our love story</span></span>
+            <!-- <span class="option__desc"><span class="vi" lang="vi">Một chút về chuyện tình của chúng tôi</span><span class="en" lang="en">A glimpse of our love story</span></span> -->
             <span class="option__cta">Xem · <span lang="en">View</span> <svg><use href="#ic-arrow-right" /></svg></span>
           </button>
         </div>
@@ -476,12 +482,18 @@
           <h3 class="block__title"><span class="vi" lang="vi">Gia đình hai bên</span><span class="en" lang="en">With the blessing of our families</span></h3>
           <div class="families">
             <div class="family">
-              <span class="family__label">Nhà gái · <span lang="en">Bride’s family</span></span>
+              <span class="family__label">
+                  <span lang="vi">Nhà gái</span>
+                  <span lang="en">Bride’s family</span>
+              </span>
               <span class="family__names" data-bind="brideParents"></span>
             </div>
             <span class="families__sep" aria-hidden="true"><svg><use href="#ic-heart" /></svg></span>
             <div class="family">
-              <span class="family__label">Nhà trai · <span lang="en">Groom’s family</span></span>
+              <span class="family__label">
+                  <span lang="vi">Nhà trai</span>
+                  <span lang="en">Groom’s family</span>
+              </span>
               <span class="family__names" data-bind="groomParents"></span>
             </div>
           </div>

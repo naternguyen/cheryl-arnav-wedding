@@ -17,7 +17,7 @@ window.WEDDING = {
   // firstName is what the invitation shows (cover, heart, signature).
   // shortName is shown on the second page (the "choose" page) only.
   bride: {
-    shortName: "Cheryl",
+    shortName: "Châu",
     firstName: "Nguyễn Hà Châu\nTiwari",
     fullName: "Nguyễn Hà Châu-Tiwari",
     parents: [
@@ -78,10 +78,11 @@ window.WEDDING = {
       en: "It would be our pleasure to have you with us on this special day."
     },
     quote: "",   // "" = không hiện câu trích dẫn
-    closing: {
-      vi: "Sự hiện diện của quý khách là món quà quý giá nhất đối với chúng tôi.",
-      en: "Your presence is the greatest gift of all.",
-    },
+    // closing: {
+    //   vi: "Sự hiện diện của quý khách là món quà quý giá nhất đối với chúng tôi.",
+    //   en: "Your presence is the greatest gift of all.",
+    // },
+    closing: "",
   },
 
   /* ---------- Schedule (add / remove items freely) ---------- */
@@ -103,7 +104,7 @@ window.WEDDING = {
   /* ---------- RSVP ---------- */
   // How to create the form and read the answers: see HUONG-DAN.md
   rsvp: {
-    deadline: { vi: "01/01/2027", en: "January 1, 2027" },
+    deadline: { vi: "31/01/2027", en: "January 31, 2027" },
     // Google Form link (https://forms.gle/…). Leave "" to hide the button.
     url: "https://forms.gle/SGj3AZTKQywUnEFe7",
     phone: "",   // "" hides the phone button

@@ -1625,4 +1625,10 @@ body.is-cover::before { opacity: 1; }
         font-size: 0.85em !important;
     }
 }
-    
+
+@media screen and (max-width: 640px) {
+    /* Ẩn icon Đón khách trên mobile */
+    .card .timeline li:first-child .timeline__icon {
+        visibility: hidden;
+    }
+}

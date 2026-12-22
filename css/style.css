@@ -1534,3 +1534,58 @@ body.is-cover::before { opacity: 1; }
 .view--choose .option__cta {
     margin-top: 16px;
 }
+
+/* Timeline trên điện thoại */
+@media (max-width: 640px) {
+
+    /* Giữ bố cục giống PC */
+    .card .timeline li {
+        display: grid;
+        grid-template-columns: 48px 30px minmax(0, 1fr);
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Thời gian bên trái */
+    .card .timeline__time {
+        grid-column: 1;
+        grid-row: 1;
+
+        font-size: 13px;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    /* Icon ở giữa */
+    .card .timeline__icon {
+        grid-column: 2;
+        grid-row: 1;
+
+        width: 28px;
+        height: 28px;
+    }
+
+    .card .timeline__icon svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    /* Nội dung bên phải */
+    .card .timeline__info {
+        grid-column: 3;
+        grid-row: 1;
+
+        min-width: 0;
+        text-align: left;
+    }
+
+    /* Tiếng Việt */
+    .card .timeline__title {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    /* Tiếng Anh */
+    .card .timeline__title .en {
+        font-size: 0.8em;
+        line-height: 1.2;

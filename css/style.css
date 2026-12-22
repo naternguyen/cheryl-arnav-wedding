@@ -1582,13 +1582,13 @@ body.is-cover::before { opacity: 1; }
     .card .timeline__icon {
         grid-column: 2;
         grid-row: 1;
-        width: 20px;
-        height: 20px;
+        width: 16px;
+        height: 16px;
     }
 
     .card .timeline__icon svg {
-        width: 20px;
-        height: 20px;
+        width: 16px;
+        height: 16px;
     }
 
     /* Nội dung bên phải */

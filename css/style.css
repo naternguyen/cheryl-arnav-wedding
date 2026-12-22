@@ -1627,8 +1627,31 @@ body.is-cover::before { opacity: 1; }
 }
 
 @media screen and (max-width: 640px) {
-    /* Ẩn icon Đón khách trên mobile */
-    .card .timeline li:first-child .timeline__icon {
-        visibility: hidden;
+
+    /* Ẩn toàn bộ icon chương trình */
+    .card .timeline__icon {
+        display: none;
+    }
+
+    /* Bố cục 2 cột: Thời gian | Nội dung */
+    .card .timeline li {
+        display: grid;
+        grid-template-columns: 55px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 12px;
+    }
+
+    /* Thời gian bên trái */
+    .card .timeline__time {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: right;
+    }
+
+    /* Nội dung bên phải */
+    .card .timeline__info {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
     }
 }
